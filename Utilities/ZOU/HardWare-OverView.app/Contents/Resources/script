@@ -1,0 +1,32 @@
+#!/bin/sh
+
+echo '              '
+echo "Hello `users`!"
+echo '              '
+echo '---SYSTEM VERSION---'
+echo '              '
+sw_vers -productVersion
+echo '              '
+echo '---SMBIOS---'
+echo '              '
+sysctl -n hw.model
+echo '              '
+echo '---PROCESSOR---'
+echo '              '
+sysctl -n machdep.cpu.brand_string
+echo '              '
+echo '---LOGICAL CPU---'
+echo '              '
+sysctl -n hw.logicalcpu_max
+echo '              '
+echo '---PHYSICAL CPU---'
+echo '              '
+sysctl -n hw.physicalcpu_max
+echo '              '
+echo '---GRAPHIC CARD---'
+echo '              '
+system_profiler SPDisplaysDataType
+echo '              '
+echo '---BATTERY---'
+echo '              '
+pmset -g batt | grep -o '[0-9]*%'

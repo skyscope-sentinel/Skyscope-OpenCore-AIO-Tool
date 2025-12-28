@@ -1,0 +1,159 @@
+#!/bin/bash
+# set -x
+
+echo "||||||||||||||||||||||||"
+echo "*----------------------*"
+echo "  Welcome `users`       "
+echo "*----------------------*"
+echo "         "
+echo "||||||||||||||||||||||||"
+echo "         "
+echo "         "
+LC_ALL=C
+
+dounloadGithubReleaseFor() {
+  local lastests=($(curl -s "https://api.github.com/repos/${1}/releases/latest" | grep browser_download_url | cut -d '"' -f 4 | grep "${1}"))
+  echo "--------------------------------------"
+  echo "looking for $1"
+  
+  if [ -z "$lastests" ]; then
+    echo "Error: cannot find anything.."
+  else
+    local link="${lastests[0]}"
+    for l in "${lastests[@]}"
+    do
+      if [[ "${l}" == *RELEASE*  ]]; then
+        link=$l
+        break
+      fi
+    done
+    if [ -z $link ]; then
+      echo "Error: cannot find a link.."
+    else
+      echo "downloading $(basename $link):"
+      curl -O -L --progress-bar $link
+    fi
+  fi
+
+}
+
+mkdir -p ~/Desktop/Olarila
+
+cd ~/Desktop/Olarila
+
+dounloadGithubReleaseFor "acidanthera/Lilu"
+echo "         "
+dounloadGithubReleaseFor "acidanthera/VirtualSMC"
+echo "         "
+dounloadGithubReleaseFor "acidanthera/AppleALC"
+echo "         "
+dounloadGithubReleaseFor "acidanthera/WhateverGreen"
+echo "         "
+dounloadGithubReleaseFor "acidanthera/IntelMausi"
+echo "         "
+dounloadGithubReleaseFor "acidanthera/NVMeFix"
+echo "         "
+dounloadGithubReleaseFor "acidanthera/RestrictEvents"
+echo "         "
+dounloadGithubReleaseFor "acidanthera/OpenCorePkg"
+echo "         "
+dounloadGithubReleaseFor "daliansky/OS-X-USB-Inject-All"
+echo "         "
+dounloadGithubReleaseFor "johnlimabravo/SSDT-Olarila"
+echo "         "
+dounloadGithubReleaseFor "johnlimabravo/HfsPlus"
+echo "         "
+
+echo "Unzip All Files..."
+
+cd ~/Desktop/Olarila
+for i in *.zip
+do
+	unzip $i >/dev/null
+done
+
+mv ~/Desktop/Olarila/X64/EFI ~/Desktop/Olarila/EFI
+mv ~/Desktop/Olarila/Kexts/VirtualSMC.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/Kexts/SMCProcessor.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/Kexts/SMCSuperIO.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/Kexts/SMCLightSensor.kext ~/Desktop/Olarila
+mv ~/Desktop/Olarila/Kexts/SMCBatteryManager.kext ~/Desktop/Olarila
+mv ~/Desktop/Olarila/Kexts/SMCDellSensors.kext ~/Desktop/Olarila
+mv ~/Desktop/Olarila/AppleALC.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/IntelMausi.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/RestrictEvents.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/Lilu.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/WhateverGreen.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/USBInjectAll.kext ~/Desktop/Olarila/EFI/OC/Kexts
+mv ~/Desktop/Olarila/Docs/Sample.plist ~/Desktop/Olarila/EFI/OC/config.plist
+mv ~/Desktop/Olarila/SSDT-OLARILA.aml ~/Desktop/Olarila/EFI/OC/ACPI
+mv ~/Desktop/Olarila/Utilities/ocvalidate/ocvalidate ~/Desktop/Olarila
+mv ~/Desktop/Olarila/HfsPlus.efi ~/Desktop/Olarila/EFI/OC/Drivers
+
+rm -rf *.zip
+rm -rf *.dSYM
+rm -rf *dSYM
+rm -rf *Tools
+rm -rf *.dsl
+rm -rf *.app
+rm -rf *Kexts
+rm -rf *AsusSMCDaemon
+rm -rf *.plist
+rm -rf *.sh
+rm -rf *Debug
+rm -rf *__MACOSX
+rm -rf *X64
+rm -rf *IA32
+rm -rf *alc-verb
+rm -rf *Utilities
+
+cd ~/Desktop/Olarila/EFI/OC/Drivers
+rm -rf AudioDxe.efi
+rm -rf HiiDatabase.efi
+rm -rf NvmExpressDxe.efi
+rm -rf OpenUsbKbDxe.efi
+rm -rf Ps2KeyboardDxe.efi
+rm -rf Ps2MouseDxe.efi
+rm -rf UsbMouseDxe.efi
+rm -rf XhciDxe.efi
+rm -rf CrScreenshotDxe.efi
+rm -rf OpenHfsPlus.efi
+rm -rf OpenLinuxBoot.efi
+rm -rf OpenPartitionDxe.efi
+rm -rf ArpDxe.efi
+rm -rf BiosVideo.efi
+rm -rf Dhcp4Dxe.efi
+rm -rf DnsDxe.efi
+rm -rf DpcDxe.efi
+rm -rf Ext4Dxe.efi
+rm -rf FirmwareSettingsEntry.efi
+rm -rf HttpBootDxe.efi
+rm -rf HttpDxe.efi
+rm -rf HttpUtilitiesDxe.efi
+rm -rf Ip4Dxe.efi
+rm -rf MnpDxe.efi
+rm -rf OpenLegacyBoot.efi
+rm -rf OpenNtfsDxe.efi
+rm -rf OpenVariableRuntimeDxe.efi
+rm -rf SnpDxe.efi
+rm -rf TcpDxe.efi
+rm -rf ToggleSipEntry.efi
+rm -rf Udp4Dxe.efi
+mv ~/Desktop/Olarila/EFI ~/Desktop/EFI
+
+echo "<---DONE--->"
+
+echo "            "
+echo "<-- Olarila.com - All about Vanilla Hackintosh -->"
+
+echo "            "
+echo "<-- This Application is not endorsed by the Acidanthera Team. Bugs/problems you can report on Olarila.com -->"
+
+echo "            "
+echo "<-- The EFI folder has been created on your desktop. Add, edit, do whatever is necessary for your hardware. -->"
+
+echo "            "
+echo "<-- Avoid using the app too many times in a row. GitHub may think it's spam and the process will fail. -->"
+
+echo "            "
+echo "Kexts/Bootloader Credits: acidanthera Team, Mieze, daliansky, RehabMan"

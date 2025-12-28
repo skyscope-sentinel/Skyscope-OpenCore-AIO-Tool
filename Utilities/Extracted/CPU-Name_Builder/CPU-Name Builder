@@ -1,0 +1,13 @@
+#!/bin/bash
+
+#set -x
+
+clear
+
+echo "            "
+echo "##### !!! DOWNLOADING FILES !!! #####"
+echo "            "
+cd /$HOME/Desktop/
+git clone https://github.com/corpnewt/CPU-Name
+cd /$HOME/Desktop/CPU-Name
+./CPU-Name.command
